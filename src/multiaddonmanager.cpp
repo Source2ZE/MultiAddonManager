@@ -590,8 +590,9 @@ void MultiAddonManager::RefreshAddons(bool bReloadMap)
 	Message("Refreshing addons (%s)\n", VectorToString(m_ExtraAddons).c_str());
 
 	// Remove our paths first in case addons were switched
-	for (const auto& addon : m_MountedAddons)
-		UnmountAddon(addon);
+	// Go backwards, UnmountAddon erases from m_MountedAddons
+	for (size_t i = m_MountedAddons.size(); i-- > 0;)
+		UnmountAddon(m_MountedAddons[i]);
 
 	bool bAllAddonsMounted = true;
 
@@ -612,8 +613,9 @@ void MultiAddonManager::ClearAddons()
 	// Update the convar to reflect the new addon list, but don't trigger the callback
 	mm_extra_addons.GetConVarData()->Value(0)->m_StringValue = "";
 	
-	for (const auto& addon : m_MountedAddons)
-		UnmountAddon(addon);
+	// Go backwards, UnmountAddon erases from m_MountedAddons
+	for (size_t i = m_MountedAddons.size(); i-- > 0;)
+		UnmountAddon(m_MountedAddons[i]);
 }
 
 void MultiAddonManager::ReloadMap()
